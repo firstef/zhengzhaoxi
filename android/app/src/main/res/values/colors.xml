@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 兜底底色；构建时会被 scripts/make-icons.sh 从图标源图采样覆盖 -->
+    <color name="ic_launcher_bg">#a8201e</color>
+</resources>

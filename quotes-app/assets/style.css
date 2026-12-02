@@ -1,0 +1,244 @@
+:root{
+  --paper:#f3ecd9;
+  --paper-2:#efe6d0;
+  --ink:#2a2721;
+  --ink-soft:#6b6355;
+  --ink-faint:#9c9382;
+  --seal:#a3382c;
+  --mao:#b02a1f;
+  --line:rgba(90,72,40,.16);
+  --shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 8px 24px rgba(80,60,30,.07);
+  --fs:19px;
+}
+/* 书法字体：系统装了真毛体就优先用，否则用这支行草（最接近毛体笔意） */
+@font-face{
+  font-family:"RunFont";
+  src:url("https://cdn.jsdelivr.net/npm/@fontsource/zhi-mang-xing/files/zhi-mang-xing-chinese-simplified-400-normal.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(255,252,242,.9), rgba(255,252,242,0) 60%),
+    repeating-linear-gradient(0deg, rgba(120,92,40,.035) 0 1px, transparent 1px 30px);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.7;
+}
+.page{
+  max-width:780px;margin:0 auto;padding:0 28px 56px;
+  min-height:100%;
+  display:flex;flex-direction:column;
+}
+/* 顶栏 */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0 12px;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;line-height:0}
+/* 顶栏印记：直接用篆刻印章图片，白底靠正片叠底融进纸色（等同抠图，且保留刀口斑驳） */
+.brand-seal{
+  display:block;height:64px;width:auto;margin:-6px -6px;
+  mix-blend-mode:multiply;
+  transform:rotate(-2deg) translateY(1px);
+  filter:contrast(1.05) saturate(1.06);
+}
+/* 图片缺失时的兜底文字 */
+.brand-txt{
+  display:none;font-size:18px;letter-spacing:.32em;text-indent:.32em;
+  color:var(--ink-soft);line-height:1.7;
+}
+.topbar nav{display:flex;gap:6px}
+.ghost{
+  appearance:none;border:0;background:transparent;color:var(--ink-soft);
+  font-family:inherit;font-size:14px;letter-spacing:.16em;
+  padding:8px 10px;cursor:pointer;border-radius:3px;transition:.18s;
+}
+.ghost:hover{color:var(--seal);background:rgba(163,56,44,.06)}
+.ghost.on{color:var(--seal)}
+main{flex:1;padding-top:30px}
+
+/* 日期条 */
+.dateline{
+  text-align:center;color:var(--ink-soft);font-size:15.5px;letter-spacing:.1em;
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:baseline;
+}
+.dateline .d1{color:var(--ink);font-size:16.5px}
+.dateline .dot{color:var(--ink-faint)}
+
+/* 当日语录 */
+.today{margin:38px 0 44px;text-align:center;position:relative}
+.today .mark{
+  font-size:13px;letter-spacing:.4em;color:var(--ink-faint);text-indent:.4em;
+  margin-bottom:22px;
+}
+/* 纪念日标签 */
+.today .anniv{
+  display:inline-block;margin:30px 0 24px;
+  font-size:13.5px;letter-spacing:.2em;text-indent:.2em;
+  color:var(--mao);border:1px solid rgba(176,42,31,.42);
+  border-radius:999px;padding:4px 16px;background:rgba(176,42,31,.04);
+}
+.quote-text{
+  /* 毛体书法：本机装了就优先用真毛体，否则用最接近的行书，再退楷体 */
+  font-family:"毛体","毛泽东字体","MaoTi","毛泽东草书","RunFont",
+              "Kaiti SC",STKaiti,"楷体",KaiTi,"AR PL UKai CN",serif;
+  color:var(--mao);
+  font-size:calc(var(--fs) * 1.5);
+  line-height:1.85;
+  letter-spacing:.02em;
+  margin:0 auto;max-width:26em;
+  text-align:justify;text-align-last:center;
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+.quote-src{
+  margin-top:22px;color:var(--ink-soft);font-size:14px;letter-spacing:.12em;
+}
+.seal{
+  position:absolute;right:4px;bottom:-6px;
+  width:44px;height:44px;border:1.5px solid var(--seal);
+  color:var(--seal);font-size:12px;line-height:1.15;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;border-radius:3px;opacity:.62;
+  transform:rotate(-3deg);
+  letter-spacing:0;
+  padding:4px;
+}
+/* 搜索 */
+.search-wrap{max-width:560px;margin:0 auto;width:100%}
+.search-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--line);background:rgba(255,253,246,.66);
+  border-radius:999px;padding:5px 5px 5px 22px;
+  box-shadow:var(--shadow);
+  transition:.2s;
+}
+.search-row:focus-within{border-color:rgba(163,56,44,.45);background:#fffdf7}
+.search-row input{
+  flex:1;border:0;background:transparent;outline:none;
+  font-family:inherit;font-size:16px;color:var(--ink);
+  padding:12px 0;
+}
+.search-row input::placeholder{color:var(--ink-faint);letter-spacing:.04em}
+.search-row button{
+  border:0;background:var(--seal);color:#fdf6e8;
+  font-family:inherit;font-size:15px;letter-spacing:.22em;text-indent:.22em;
+  padding:10px 20px;border-radius:999px;cursor:pointer;transition:.18s;
+}
+.search-row button:hover{background:#8d2c22}
+.hints{margin-top:16px;text-align:center;color:var(--ink-faint);font-size:13px}
+.hints button{
+  border:0;background:transparent;color:var(--ink-soft);font-family:inherit;
+  font-size:13px;cursor:pointer;padding:4px 8px;border-bottom:1px dotted var(--line);
+  margin:4px 3px;
+}
+.hints button:hover{color:var(--seal)}
+.history{margin-top:30px;text-align:center;color:var(--ink-faint);font-size:13px}
+.history b{font-weight:400;letter-spacing:.2em;display:block;margin-bottom:8px}
+.history button{
+  border:0;background:transparent;color:var(--ink-soft);font-family:inherit;
+  font-size:13px;cursor:pointer;padding:3px 9px;
+}
+.history button:hover{color:var(--seal);text-decoration:underline}
+
+/* 结果页 */
+.back{
+  border:0;background:transparent;color:var(--ink-soft);font-family:inherit;
+  font-size:14px;letter-spacing:.16em;cursor:pointer;padding:4px 0;margin-bottom:26px;
+}
+.back:hover{color:var(--seal)}
+.ask{font-size:15px;color:var(--ink-soft);letter-spacing:.04em;margin:0 0 8px}
+.ask b{color:var(--ink);font-weight:400}
+.answer-note{font-size:12.5px;color:var(--ink-faint);letter-spacing:.06em;margin-bottom:26px}
+/* 大模型解读：一段话，左朱红线，纸色微染，与语录卡区分 */
+.reading{
+  margin:22px 0 30px;padding:12px 18px 13px 20px;
+  background:rgba(163,56,44,.045);
+  border-left:3px solid var(--seal);
+  border-radius:0 4px 4px 0;
+}
+.reading-mark{
+  font-size:10px;letter-spacing:.4em;text-indent:.4em;
+  color:var(--seal);margin-bottom:8px;
+}
+/* 小五号字（9pt ≈ 12px），固定字号，不随正文设置放大 */
+.reading p{
+  margin:0;font-size:9pt;line-height:1.8;
+  letter-spacing:.02em;color:var(--ink);text-align:justify;
+}
+.card{
+  border-top:1px solid var(--line);
+  padding:26px 0 24px;position:relative;
+}
+.card:last-of-type{border-bottom:1px solid var(--line)}
+.card .idx{font-size:12px;color:var(--ink-faint);letter-spacing:.2em;display:block;margin-bottom:10px}
+.card .t{font-size:calc(var(--fs) * 1.06);line-height:1.95;margin:0;letter-spacing:.02em}
+.card .s{margin-top:12px;color:var(--ink-soft);font-size:13.5px;letter-spacing:.1em}
+.card .acts{position:absolute;right:0;top:24px}
+.star{
+  border:0;background:transparent;cursor:pointer;color:var(--ink-faint);
+  font-size:19px;padding:2px 4px;line-height:1;transition:.18s;
+}
+.star:hover{color:var(--seal)}
+.star.on{color:var(--seal)}
+.status{margin-top:22px;text-align:center;color:var(--ink-faint);font-size:12.5px;letter-spacing:.08em}
+.status .badge{
+  display:inline-block;border:1px solid var(--line);border-radius:2px;
+  padding:1px 7px;margin-left:6px;color:var(--ink-soft);
+}
+.retry{margin-top:14px;text-align:center}
+.retry button{
+  border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+  font-family:inherit;font-size:13.5px;letter-spacing:.14em;padding:7px 18px;
+  border-radius:999px;cursor:pointer;
+}
+.retry button:hover{border-color:var(--seal);color:var(--seal)}
+.loading{text-align:center;color:var(--ink-soft);padding:70px 0;letter-spacing:.24em;font-size:14px}
+.loading .dots::after{content:'…';animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+
+/* 收藏 / 设置 */
+.title{font-size:15px;letter-spacing:.3em;color:var(--ink-soft);margin:0 0 26px;text-indent:.3em}
+.empty{color:var(--ink-faint);text-align:center;padding:60px 0;font-size:14px}
+.row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;border-bottom:1px solid var(--line);
+}
+.row .label{font-size:15px;letter-spacing:.06em}
+.row .label small{display:block;color:var(--ink-faint);font-size:12.5px;letter-spacing:.02em;margin-top:3px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{
+  border:0;background:transparent;font-family:inherit;font-size:13.5px;
+  color:var(--ink-soft);padding:6px 13px;cursor:pointer;letter-spacing:.06em;
+}
+.seg button.on{background:rgba(163,56,44,.1);color:var(--seal)}
+.danger{border:1px solid rgba(163,56,44,.35);background:transparent;color:var(--seal);
+  font-family:inherit;font-size:13.5px;padding:7px 16px;border-radius:999px;cursor:pointer;letter-spacing:.1em}
+.danger:hover{background:rgba(163,56,44,.08)}
+.note{margin-top:34px;color:var(--ink-faint);font-size:12.5px;line-height:1.9;letter-spacing:.02em}
+footer{
+  margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--ink-faint);font-size:12px;letter-spacing:.08em;text-align:center;
+}
+.toast{
+  position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(10px);
+  background:rgba(42,39,33,.9);color:#f6efdd;font-size:13px;letter-spacing:.08em;
+  padding:9px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.24s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:560px){
+  .page{padding:0 20px 44px}
+  .quote-text{font-size:calc(var(--fs) * 1.36);text-align:left;text-align-last:left}
+  .seal{display:none}
+  .today{margin:30px 0 36px}
+  .card .acts{position:static;margin-top:10px;text-align:right}
+  .reading{padding:14px 15px 15px 17px;margin:18px 0 26px}
+  .dateline{font-size:15px;gap:8px}
+  .dateline .d1{font-size:16px}
+  .brand-seal{height:54px;margin:-5px -5px}
+}

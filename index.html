@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f3ecd9" />
+<title>只争朝夕</title>
+<meta name="description" content="只争朝夕：每日一句，遇困惑寻三句。" />
+<link rel="manifest" href="quotes-app/manifest.webmanifest" />
+<link rel="icon" href="quotes-app/assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="quotes-app/assets/icon.svg" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="只争朝夕" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="stylesheet" href="quotes-app/assets/style.css" />
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><img class="brand-seal" src="quotes-app/assets/seal.jpg" alt="只争朝夕" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" /><span class="brand-txt">只争朝夕</span></div>
+    <nav>
+      <button class="ghost" data-go="fav">收藏</button>
+      <button class="ghost" data-go="settings">设置</button>
+    </nav>
+  </header>
+
+  <main id="view"></main>
+
+  <footer>只争朝夕　语录与出处据公开文献整理，如有疑义以原著为准。</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="quotes-app/data/quotes.js"></script>
+<script src="quotes-app/data/quotes-extra.js"></script>
+<script src="quotes-app/assets/app.js"></script>
+</body>
+</html>
